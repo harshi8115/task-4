@@ -1,0 +1,40 @@
+Phase 2: Scanning
+
+The main goal of this phase was to scan the Metasploitable 2 machine and find its open ports and running services.
+
+* Target IP: 192.168.56.103
+* Target: Metasploitable 2
+
+I first checked if the target was reachable.
+Command used:
+`ping -c 4 192.168.56.103`
+
+Result:
+* 4 packets received
+* 0% packet loss
+This confirmed that my Kali machine could connect to the target.
+
+I used Nmap to find open ports.
+Command used:
+`nmap 192.168.56.103`
+The scan found many open ports, including FTP, SSH, Telnet, HTTP, MySQL, PostgreSQL and VNC.
+
+I scanned all TCP ports.
+Command used:
+`nmap -p- 192.168.56.103`
+This found 30 open TCP ports.
+
+I checked the service versions and operating system.
+Command used:
+`nmap -sV -O 192.168.56.103`
+The target was identified as a Linux system. Some services found were:
+
+* FTP – vsftpd 2.3.4
+* SSH – OpenSSH 4.7p1
+* HTTP – Apache 2.2.8
+* MySQL – 5.0.51a
+* PostgreSQL – 8.3.x
+* VNC
+* Tomcat
+
+The scanning phase was successful. I found many open ports and services on the Metasploitable 2 machine. These results can be used in the next phase to identify possible vulnerabilities.
